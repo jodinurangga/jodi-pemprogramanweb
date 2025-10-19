@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Pre-Order Tanah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/modern.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-purple-50 to-purple-100 min-h-screen font-jakarta">
+    <!-- Header -->
+    <header class="header bg-white shadow-lg transition-all duration-300">
+        <div class="container mx-auto px-4 py-6">
+            <a href="{{ url_for('index') }}" class="btn btn-link mb-2 inline-flex items-center gap-2 text-purple-600">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                </svg>
+                Kembali ke Beranda
+            </a>
+            <h1 class="text-4xl font-bold text-purple-900 flex items-center gap-3">
+                <span class="animate-bounce">📝</span>
+                <span class="gradient-text">Form Pre-Order</span>
+            </h1>
+            <p class="text-purple-600 mt-2 text-lg">Lengkapi data Anda untuk pre-order tanah</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="max-w-2xl mx-auto">
+            <!-- Land Info Card -->
+            <div class="card bg-white rounded-xl shadow-xl p-8 mb-8 bg-white/90 backdrop-blur-sm border-l-[6px] border-purple-500">
+                <h2 class="text-2xl font-bold text-purple-900 mb-6">Detail Tanah yang Dipilih</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="card-info-item">
+                        <p class="text-sm text-purple-600 mb-1">Nama Tanah</p>
+                        <p class="font-bold text-purple-900 text-lg">{{ land.nama }}</p>
+                    </div>
+                    <div class="card-info-item">
+                        <p class="text-sm text-purple-600 mb-1">Lokasi</p>
+                        <p class="font-bold text-purple-900 text-lg">{{ land.lokasi }}</p>
+                    </div>
+                    <div class="card-info-item">
+                        <p class="text-sm text-purple-600 mb-1">Luas</p>
+                        <p class="font-bold text-purple-900 text-lg">{{ land.luas }} m²</p>
+                    </div>
+                    <div class="card-info-item">
+                        <p class="text-sm text-purple-600 mb-1">Harga</p>
+                        <p class="font-bold gradient-text text-lg">{{ land.harga }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Form -->
+            <div class="card bg-white rounded-xl shadow-xl p-8 bg-white/90 backdrop-blur-sm">
+                <h2 class="text-2xl font-bold text-purple-900 mb-8">Informasi Pemesan</h2>
+                
+                <form action="{{ url_for('submit_order') }}" method="POST" class="space-y-6">
+                    <input type="hidden" name="land_id" value="{{ land.id }}">
+                    <input type="hidden" name="nama_tanah" value="{{ land.nama }}">
+
+                    <!-- Nama Lengkap -->
+                    <div class="form-group">
+                        <label for="nama_lengkap" class="form-label">
+                            Nama Lengkap <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" 
+                               id="nama_lengkap" 
+                               name="nama_lengkap" 
+                               required
+                               class="form-input"
+                               placeholder="Contoh: Budi Santoso">
+                    </div>
+
+                    <!-- Nomor HP -->
+                    <div class="form-group">
+                        <label for="nomor_hp" class="form-label">
+                            Nomor HP <span class="text-red-500">*</span>
+                        </label>
+                        <input type="tel" 
+                               id="nomor_hp" 
+                               name="nomor_hp" 
+                               required
+                               class="form-input"
+                               placeholder="Contoh: 08123456789">
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label for="email" class="form-label">
+                            Email <span class="text-red-500">*</span>
+                        </label>
+                        <input type="email" 
+                               id="email" 
+                               name="email" 
+                               required
+                               class="form-input"
+                               placeholder="Contoh: budi@email.com">
+                    </div>
+
+                    <!-- Alamat -->
+                    <div class="form-group">
+                        <label for="alamat" class="form-label">
+                            Alamat Lengkap <span class="text-red-500">*</span>
+                        </label>
+                        <textarea id="alamat" 
+                                  name="alamat" 
+                                  required
+                                  rows="3"
+                                  class="form-textarea"
+                                  placeholder="Masukkan alamat lengkap Anda"></textarea>
+                    </div>
+
+                    <!-- Catatan -->
+                    <div class="form-group">
+                        <label for="catatan" class="form-label">
+                            Catatan (Opsional)
+                        </label>
+                        <textarea id="catatan" 
+                                  name="catatan" 
+                                  rows="3"
+                                  class="form-textarea"
+                                  placeholder="Tambahkan catatan jika ada"></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="flex gap-4 pt-6">
+                        <button type="submit"
+                                class="btn btn-primary flex-1 py-4 text-lg">
+                            <span>Kirim Pre-Order</span>
+                            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                            </svg>
+                        </button>
+                        <a href="{{ url_for('index') }}"
+                           class="btn btn-secondary flex-1 py-4 text-lg">
+                            Batal
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white mt-12 border-t border-purple-100">
+        <div class="container mx-auto px-4 py-6 text-center text-purple-600 text-sm">
+            <p>&copy; 2025 Pre-Order Tanah Premium. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/modern.js') }}"></script>
+</body>
+</html>

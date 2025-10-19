@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Daftar Pesanan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/modern.css') }}">
+    <!-- Load Inter font in template fallback -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-purple-50 to-purple-100 min-h-screen font-jakarta">
+    <!-- Header -->
+    <header class="header bg-white shadow-lg transition-all duration-300">
+        <div class="container mx-auto px-4 py-6">
+            <a href="{{ url_for('index') }}" class="btn btn-link mb-2 inline-flex items-center gap-2 text-purple-600">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                </svg>
+                Kembali ke Beranda
+            </a>
+            <h1 class="text-4xl font-bold text-red-400 flex items-center gap-3">
+                <span>👤</span>
+                <span>Admin - Daftar Pesanan</span>
+            </h1>
+            <p class="text-purple-600 mt-2 text-lg">Kelola semua pre-order tanah</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Statistics Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="card stats-card bg-gradient-to-br from-blue-500/10 to-purple-500/10">
+                <div class="flex items-center justify-between p-6">
+                    <div>
+                        <p class="text-sm text-blue-900 font-medium mb-2">Total Pesanan</p>
+                        <p class="text-4xl font-bold text-blue-600">{{ orders|length }}</p>
+                    </div>
+                    <div class="stats-icon bg-blue-100 text-blue-600">
+                        <span class="animate-bounce">📋</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card stats-card bg-gradient-to-br from-green-500/10 to-emerald-500/10">
+                <div class="flex items-center justify-between p-6">
+                    <div>
+                        <p class="text-sm text-green-900 font-medium mb-2">Pesanan Terbaru</p>
+                        <p class="text-4xl font-bold text-green-600">{{ orders|length }}</p>
+                    </div>
+                    <div class="stats-icon bg-green-100 text-green-600">
+                        <span class="animate-pulse">📈</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card stats-card bg-gradient-to-br from-purple-500/10 to-pink-500/10">
+                <div class="flex items-center justify-between p-6">
+                    <div>
+                        <p class="text-sm text-purple-900 font-medium mb-2">Status</p>
+                        <p class="text-2xl font-bold text-purple-600">Aktif</p>
+                    </div>
+                    <div class="stats-icon bg-purple-100 text-purple-600">
+                        <span class="animate-bounce">✓</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders Table -->
+        <div class="card bg-white rounded-xl shadow-xl overflow-hidden backdrop-blur-sm bg-white/5">
+            <div class="px-8 py-6 border-b border-purple-100 bg-purple-50/50">
+                <h2 class="text-2xl font-bold text-red-100">Daftar Pesanan Pre-Order</h2>
+            </div>
+
+            {% if orders %}
+            <!-- React mount point -->
+            <div id="orders-react-root" class="px-4 py-4"></div>
+            <!-- Orders JSON for client-side widgets (safe, no inline JS expressions) -->
+            <script id="orders-data" type="application/json">{{ orders|tojson|safe }}</script>
+            <div class="overflow-x-auto table-container">
+                <table class="w-full" aria-label="Daftar Pesanan">
+                    <thead class="bg-purple-50">
+                        <tr>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-purple-900 uppercase tracking-wider">No</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-purple-900 uppercase tracking-wider">Tanggal</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-purple-900 uppercase tracking-wider">Nama Pemesan</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-purple-900 uppercase tracking-wider">Tanah</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-purple-900 uppercase tracking-wider">Kontak</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-purple-900 uppercase tracking-wider">Alamat</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-purple-900 uppercase tracking-wider">Catatan</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-red-800/20">
+                        {% for order in orders %}
+                        <tr class="hover:bg-purple-50/50 transition-all duration-200">
+                            <td class="px-6 py-4 text-sm text-purple-700 font-medium">{{ loop.index }}</td>
+                            <td class="px-6 py-4">
+                                <p class="text-sm font-semibold text-purple-900">{{ order.tanggal_pesan.strftime('%d/%m/%Y') }}</p>
+                                <p class="text-xs text-purple-600 mt-1">{{ order.tanggal_pesan.strftime('%H:%M') }}</p>
+                            </td>
+                            <td class="px-6 py-4">
+                                <p class="text-sm font-bold text-purple-900">{{ order.nama_lengkap }}</p>
+                            </td>
+                            <td class="px-6 py-4">
+                                <p class="text-sm font-semibold gradient-text">{{ order.nama_tanah }}</p>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="space-y-2">
+                                    <p class="text-sm text-purple-900 flex items-center gap-2">
+                                        <span>📱</span>
+                                        <span>{{ order.nomor_hp }}</span>
+                                    </p>
+                                    <p class="text-xs text-purple-700 flex items-center gap-2">
+                                        <span>✉️</span>
+                                        <span>{{ order.email }}</span>
+                                    </p>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-purple-700 max-w-xs">
+                                <p class="truncate hover:text-purple-900 transition-colors cursor-help" title="{{ order.alamat }}">
+                                    {{ order.alamat }}
+                                </p>
+                            </td>
+                            <td class="px-6 py-4">
+                                {% if order.catatan %}
+                                    <span class="status-badge status-note">
+                                        {{ order.catatan[:30] }}{% if order.catatan|length > 30 %}...{% endif %}
+                                    </span>
+                                {% else %}
+                                    <span class="text-purple-400 text-xs">-</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="px-8 py-16 text-center">
+                <div class="text-purple-300 text-7xl mb-6 animate-bounce">📭</div>
+                <p class="text-purple-900 text-xl font-bold mb-2">Belum ada pesanan masuk</p>
+                <p class="text-purple-600 text-base">Pesanan akan muncul di sini setelah ada yang melakukan pre-order</p>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white mt-12 border-t border-purple-100">
+        <div class="container mx-auto px-4 py-6 text-center text-purple-600 text-sm">
+            <p>&copy; 2025 Pre-Order Tanah Premium - Admin Panel. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/modern.js') }}"></script>
+</body>
+</html>

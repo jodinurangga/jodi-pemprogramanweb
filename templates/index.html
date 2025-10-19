@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pre-Order Tanah - Beranda</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/modern.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-purple-50 to-purple-100 min-h-screen font-jakarta">
+    <!-- Header -->
+    <header class="header">
+        <div class="container mx-auto px-4 py-6">
+            <h1 class="text-4xl font-bold flex items-center gap-3">
+                <span>🏞️</span> 
+                <span>Pre-Order Tanah Premium</span>
+            </h1>
+            <p class="text-purple-300 mt-2 text-lg">Investasi masa depan dimulai dari sini</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert mb-6 p-4 rounded-lg {% if category == 'success' %}alert-success{% elif category == 'warning' %}alert-warning{% else %}alert-error{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Table Section -->
+        <div class="card bg-white rounded-xl shadow-xl overflow-hidden backdrop-blur-sm bg-white/90">
+            <div class="px-6 py-4 border-b border-purple-100">
+                <h2 class="text-2xl font-bold text-purple-900">Daftar Tanah Tersedia</h2>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-purple-50">
+                        <tr>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-purple-900 uppercase tracking-wider">Nama Tanah</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-purple-900 uppercase tracking-wider">Lokasi</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-purple-900 uppercase tracking-wider">Luas (m²)</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-purple-900 uppercase tracking-wider">Harga</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-purple-900 uppercase tracking-wider">Status</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-purple-900 uppercase tracking-wider">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-purple-100">
+                        {% for land in lands %}
+                        <tr>
+                            <td class="px-6 py-4 text-sm font-medium">{{ land.nama }}</td>
+                            <td class="px-6 py-4 text-sm text-purple-200">{{ land.lokasi }}</td>
+                            <td class="px-6 py-4 text-sm text-purple-200">{{ land.luas }} m²</td>
+                            <td class="px-6 py-4 text-sm font-semibold text-purple-100">{{ land.harga }}</td>
+                            <td class="px-6 py-4 text-sm">
+                                {% if land.status == 'Tersedia' %}
+                                    <span class="status-badge status-available">
+                                        Tersedia
+                                    </span>
+                                {% else %}
+                                    <span class="status-badge status-unavailable">
+                                        Sudah Dipesan
+                                    </span>
+                                {% endif %}
+                            </td>
+                            <td class="px-6 py-4 text-sm">
+                                {% if land.status == 'Tersedia' %}
+                                    <a href="{{ url_for('preorder', land_id=land.id) }}" 
+                                       class="btn btn-primary">
+                                        Pre-Order
+                                    </a>
+                                {% else %}
+                                    <button disabled 
+                                            class="btn btn-disabled">
+                                        Tidak Tersedia
+                                    </button>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Info Section -->
+        <div class="card mt-8 bg-gradient-to-r from-blue-500/10 to-purple-500/10 border border-blue-200 rounded-xl p-8">
+            <h3 class="text-xl font-bold text-blue-900 mb-3 flex items-center gap-2">
+                <span class="animate-pulse">ℹ️</span> 
+                <span>Informasi</span>
+            </h3>
+            <p class="text-blue-800 text-lg">
+                Untuk melihat daftar pesanan, kunjungi halaman 
+                <a href="{{ url_for('admin_orders') }}" 
+                   class="inline-flex items-center font-semibold text-blue-600 hover:text-blue-800 transition-colors">
+                    Admin Orders
+                    <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                    </svg>
+                </a>
+            </p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white mt-12 border-t border-purple-100">
+        <div class="container mx-auto px-4 py-6 text-center text-purple-600 text-sm">
+            <p>&copy; 2025 Pre-Order Tanah Premium. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/modern.js') }}"></script>
+</body>
+</html>
